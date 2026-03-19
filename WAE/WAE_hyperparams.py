@@ -2,8 +2,8 @@ import sys
 import os
 
 epochs = 50
-lrs = [0.001, 0.0001]
-disc_lr = [1, 0.5, 0.1]
+lrs = [0.001, 0.001]
+disc_lr = [ 0.5, 0.1]
 emb_size = 32
 
 disc_params_string = lambda n_layers, hidden_units: f"-disc_hidden {hidden_units} -disc_layers {n_layers}"
@@ -41,19 +41,18 @@ fold = sys.argv[4]
 # -encoder TCN -decoder TCN -use_discriminator -model {model} -embedding {emb_size} \
 # -epochs {epochs} -lr {lr}  -disc_lr {discriminator_lr} {disc_params} {enc_dec_params} -batch_size 64 -feats {feats} \
 # -machine_type {machine_type} -machine_id {machine_id} -hidden 30 -tcn_layers 10 \
-# -tcn_hidden 30  -WAEreg 10 -force-training -dropout 0.3 -fold {fold}"
+# -tcn_hidden 30  -WAEreg 10 -force-training -dropout 0.1 -fold {fold}"
 
 
-# base_string = lambda discriminator_lr, disc_params, enc_dec_params, lr: f"python WAE/train_cycles_adversarial.py \
-# -encoder LSTM -decoder LSTM -use_discriminator -model {model} -embedding {emb_size} \
-# -epochs {epochs} -lr {lr}  -disc_lr {discriminator_lr} {disc_params} {enc_dec_params} -batch_size 64 -feats {feats} \
-# -machine_type {machine_type} -machine_id {machine_id} -hidden 30 -tcn_layers 10 \
-# -tcn_hidden 30 -WAEreg 10 -force-training -dropout 0.3"
+base_string = lambda discriminator_lr, disc_params, enc_dec_params, lr: f"python WAE/train_cycles_adversarial.py \
+-encoder LSTM -decoder LSTM -use_discriminator -model {model} -embedding {emb_size} \
+-epochs {epochs} -lr {lr}  -disc_lr {discriminator_lr} {disc_params} {enc_dec_params} -batch_size 64 -feats {feats} \
+-machine_type {machine_type} -machine_id {machine_id} -hidden 30 -tcn_layers 10 \
+-tcn_hidden 30 -WAEreg 10 -force-training -dropout 0.3"
 
-base_string = lambda discriminator_lr, disc_params, enc_dec_params, lr: f" python WAE/train_cycles.py \
--feats {feats} -encoder TCN -decoder TCN -model {model} -embedding {emb_size} -epochs {epochs} -lr {lr} -batch_size 64 \
--disc_lr {discriminator_lr} {disc_params} {enc_dec_params}  -machine_type {machine_type} -machine_id {machine_id} -fold {fold}"
-
+# base_string = lambda discriminator_lr, disc_params, enc_dec_params, lr: f" python WAE/train_cycles.py \
+# -feats {feats} -encoder TCN -decoder TCN -model {model} -embedding {emb_size} -epochs {epochs} -lr {lr} -batch_size 32 -dropout 0.1 \
+# -disc_lr {discriminator_lr} {disc_params} {enc_dec_params}  -machine_type {machine_type} -machine_id {machine_id} -fold {fold}"
 
 
 

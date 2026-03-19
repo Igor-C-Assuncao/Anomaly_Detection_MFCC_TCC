@@ -65,14 +65,14 @@ def main(args):
     f1 = f1_score(test_labels, test_preds, zero_division=0)
 
     plt.figure(figsize=(12, 4))
-    plt.plot(test_labels, label="Rótulos Reais", marker='o', linestyle='-', alpha=0.7)
-    plt.plot(test_preds, label="Predições", marker='x', linestyle='--', alpha=0.7)
-    plt.title("Comparação: Rótulos Reais vs Predições")
-    plt.xlabel("Índice da Amostra")
-    plt.ylabel("Classe")
-    plt.legend()
+    plt.plot(test_labels, label="True Labels", marker='o', linestyle='-', alpha=0.7)
+    plt.plot(test_preds, label="Predictions", marker='x', linestyle='--', alpha=0.7)
+    plt.title("Comparison: True Labels vs Predictions", fontsize=18)
+    plt.xlabel("Sample", fontsize=16)
+    plt.ylabel("Class", fontsize=16)
+    plt.legend(fontsize=10) 
     plt.tight_layout()
-    plt.savefig("labels_vs_preds.png")
+    plt.savefig("labels_vs_preds(new).png")
     plt.close()
 
     
@@ -99,26 +99,37 @@ def main(args):
         with open(metrics_file, "wb") as mf:
             pkl.dump(metrics_dict, mf)
 
-    # Plotar erros de reconstrução
+    # Reconstruction error plots with highlighting above threshold
+    x_train = np.arange(len(train_losses))
+    x_test = np.arange(len(test_losses))
+    train_mask = train_losses > limiar
+    test_mask = test_losses > limiar
+
+    plt.figure(figsize=(12, 4))
+
     plt.subplot(1, 2, 1)
-    plt.plot(train_losses, label="Treino Errors", color="blue")
-    plt.axhline(y=limiar, color="red", linestyle="--", label="Limiar de Anomalia")
-    plt.title("Treino Errors")
-    plt.xlabel("Ciclo")
-    plt.ylabel("Perda")
-    plt.legend()
-
+    plt.plot(x_train, train_losses, label="Train Errors", color="blue", alpha=0.7)
+    plt.scatter(x_train[train_mask], train_losses[train_mask], color="red", s=20, label="Anomalies", zorder=3)
+    plt.axhline(y=limiar, color="red", linestyle="--", label="Anomaly Threshold")
+    plt.title("Train Errors", fontsize=18)
+    plt.xlabel("Sample", fontsize=16)
+    plt.ylabel("Loss", fontsize=16)
+    plt.legend(fontsize=10)  
     plt.subplot(1, 2, 2)
-    plt.plot(test_losses, label="Teste Errors", color="blue")
-    plt.axhline(y=limiar, color="red", linestyle="--", label="Limiar de Anomalia")
-    plt.title("Teste Errors com Anomalias")
-    plt.xlabel("Ciclo")
-    plt.ylabel("Perda")
-    plt.legend()
 
-    # plt.tight_layout()
-    # plt.show()
+
+    plt.plot(x_test, test_losses, label="Test Errors", color="blue", alpha=0.7)
+    plt.scatter(x_test[test_mask], test_losses[test_mask], color="red", s=20, label="Anomalies", zorder=3)
+    plt.axhline(y=limiar, color="red", linestyle="--", label="Anomaly Threshold")
+    plt.title("Test Errors")
+    plt.xlabel("Sample", fontsize=16)
+    plt.ylabel("Loss", fontsize=16)
+    plt.legend(fontsize=10) 
+
+    plt.tight_layout()
     plt.savefig("my_plot.png")
+    plt.close()
+
 
 if __name__ == "__main__":
     import argparse

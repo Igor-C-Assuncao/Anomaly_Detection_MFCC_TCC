@@ -77,7 +77,7 @@ def main(args):
     plt.ylabel("Classe")
     plt.legend()
     plt.tight_layout()
-    plt.savefig("labels_vs_preds.png")
+    plt.savefig("labels_vs_preds_adversarial.png")
     plt.close()
 
     
@@ -123,7 +123,7 @@ def main(args):
 
     # plt.tight_layout()
     # plt.show()
-    plt.savefig("my_plot.png")
+    plt.savefig("train_test_adversarial.png")
 
 if __name__ == "__main__":
     import argparse

@@ -79,6 +79,6 @@ def run_kfold_pipeline(machine_type, machine_id):
     print(f"Recall: {np.mean(recalls):.4f} ± {np.std(recalls):.4f}")
 
 # Exemplo para rodar para todos os tipos/ids de máquina
-for machine_type in ["valve"]:  
+for machine_type in ["slider"]:  
     for machine_id in ["id_00"]: 
         run_kfold_pipeline(machine_type, machine_id)
